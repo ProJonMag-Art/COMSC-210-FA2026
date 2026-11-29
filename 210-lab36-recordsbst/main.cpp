@@ -5,7 +5,7 @@
 // Finished November 29, 2026 at 
 
 #include <iostream>
-#include <string>
+#include <vector>
 #include <fstream>
 #include "IntBinaryTree.h"
 
@@ -14,8 +14,16 @@ using namespace std;
 template <typename Container>
 void readData(string filename, Container &cont);
 
-int main() {
-    
+int main() 
+{
+    vector<string> codes;
+    string file = "codes.txt";
+
+    readData(file, codes);
+    for(int i = 0; i < codes.size(); i++)
+    {
+        cout << codes[i] << endl;
+    }
 
     return 0;
 }
