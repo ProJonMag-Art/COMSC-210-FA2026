@@ -41,7 +41,7 @@ void readData(string filename, IntBinaryTree &bst)
 void menu(IntBinaryTree &bst)
 {
     int choice = 0;
-     bst.displayInOrder();
+    bst.displayInOrder();
     do
     {
         // Gets user input
@@ -79,16 +79,34 @@ void menu(IntBinaryTree &bst)
                 bool found = bst.searchNode(tempStr);
                 if(found == true)
                 {
-                    cout << "\nThe was found." << endl;
+                    cout << "\n" << tempStr << " found." << endl;
                 } else 
                 {
-                    cout << "\nThe was not found." << endl;
+                    cout << "\n" << tempStr << " was not found." << endl;
                 }
                 break;
             }
 
             case 4:
             {
+                int choice2 = 0;
+                do
+                {
+                    cout << "Display Choices:\n [1] InOrder\n [2] PreOrder\n [3] PostOrder" << endl;
+                    cout << "Choice: ";
+                    cin >> choice2;
+                } while(choice2 < 1 || choice2 > 3);
+
+                if(choice2 == 1)
+                {
+                    bst.displayInOrder();
+                } else if(choice2 == 2)
+                {
+                    bst.displayPreOrder();
+                } else if(choice2 == 3)
+                {
+                    bst.displayPostOrder();
+                }
                 
                 break;
             }
