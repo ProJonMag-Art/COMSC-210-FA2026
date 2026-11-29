@@ -41,13 +41,13 @@ void readData(string filename, IntBinaryTree &bst)
 void menu(IntBinaryTree &bst)
 {
     int choice = 0;
+     bst.displayInOrder();
     do
     {
-        bst.displayInOrder();
         // Gets user input
         do
         {
-            cout << "\nOptions: \n [1] Add Record\n [2] Delete Record\n [3] Search for Record\n [4] Modify Record\n [5] Exit Program" << endl;
+            cout << "\nOptions: \n [1] Add Record\n [2] Delete Record\n [3] Search for Record\n [4] Print Record\n [5] Exit Program" << endl;
             cout << "Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 5);
@@ -76,12 +76,20 @@ void menu(IntBinaryTree &bst)
             {
                 cout << "Type the record to search for: ";
                 cin >> tempStr;
-                cout << "\nFound Record:" << bst.searchNode(tempStr);
+                bool found = bst.searchNode(tempStr);
+                if(found == true)
+                {
+                    cout << "\nThe was found." << endl;
+                } else 
+                {
+                    cout << "\nThe was not found." << endl;
+                }
                 break;
             }
 
             case 4:
             {
+                
                 break;
             }
 
