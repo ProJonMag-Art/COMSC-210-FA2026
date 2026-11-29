@@ -20,9 +20,7 @@ int main()
     string file = "codes.txt";
 
     readData(file, codes);
-    codes.displayInOrder();
-    codes.displayPostOrder();
-    codes.displayPreOrder();
+    menu(codes);
 
     return 0;
 }
@@ -43,5 +41,58 @@ void readData(string filename, IntBinaryTree &bst)
 void menu(IntBinaryTree &bst)
 {
     int choice = 0;
-    while()
+    do
+    {
+        bst.displayInOrder();
+        // Gets user input
+        do
+        {
+            cout << "\nOptions: \n [1] Add Record\n [2] Delete Record\n [3] Search for Record\n [4] Modify Record\n [5] Exit Program" << endl;
+            cout << "Choice: ";
+            cin >> choice;
+        } while (choice < 1 || choice > 5);
+
+        string tempStr = "";
+
+        switch (choice)
+        {
+            case 1:
+            {
+                cout << "Type the record to add: ";
+                cin >> tempStr;
+                bst.insertNode(tempStr);
+                break;
+            }
+
+            case 2:
+            {
+                cout << "Type the record to delete: ";
+                cin >> tempStr;
+                bst.remove(tempStr);
+                break;
+            }
+
+            case 3:
+            {
+                cout << "Type the record to search for: ";
+                cin >> tempStr;
+                cout << "\nFound Record:" << bst.searchNode(tempStr);
+                break;
+            }
+
+            case 4:
+            {
+                break;
+            }
+
+            case 5:
+            {
+                break;
+            }
+        
+        default:
+            break;
+        }
+
+    } while (choice != 5);
 }
