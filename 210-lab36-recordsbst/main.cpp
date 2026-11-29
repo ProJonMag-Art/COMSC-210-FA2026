@@ -11,33 +11,37 @@
 
 using namespace std;
 
-template <typename Container>
-void readData(string filename, Container &cont);
+void readData(string filename, IntBinaryTree &bst);
+void menu(IntBinaryTree &bst);
 
 int main() 
 {
-    vector<string> codes;
+    IntBinaryTree codes;
     string file = "codes.txt";
 
     readData(file, codes);
-    for(int i = 0; i < codes.size(); i++)
-    {
-        cout << codes[i] << endl;
-    }
+    codes.displayInOrder();
+    codes.displayPostOrder();
+    codes.displayPreOrder();
 
     return 0;
 }
 
-template <typename Container>
-void readData(string filename, Container &cont)
+void readData(string filename, IntBinaryTree &bst)
 {
     ifstream readFile(filename);
 
     string strBuff;
     while(getline(readFile, strBuff))
     {
-        cont.push_back(strBuff);
+        bst.insertNode(strBuff);
     }
 
     readFile.close();
+}
+
+void menu(IntBinaryTree &bst)
+{
+    int choice = 0;
+    while()
 }
