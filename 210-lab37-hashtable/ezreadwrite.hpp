@@ -6,18 +6,21 @@
 
 using namespace std;
 
-template <typename Container, typename Data> void readData(string filename, Container &cont);
+template <typename Container, typename Data> void readToCont(string filename, Container &cont);
+template <typename Data> Data readAndOutput(string filename);
 template <typename Container, typename Data> void writeData(string filename, Container cont);
 
 template <typename Container, typename Data>
-void readData(string filename, Container &cont)
+void readToCont(string filename, Container &cont)
 {
     ifstream readFile(filename);
 
     Data temp;
     while(readFile >> temp)
     {
+        // Use which one applies to the container that you are using
         cont.push_back(temp);
+        cont.insert(temp);
     }
 
     readFile.close();

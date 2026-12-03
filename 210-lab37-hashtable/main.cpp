@@ -6,11 +6,12 @@
 
 #include <iostream>
 #include <string>
+#include <vector>
 #include "ezreadwrite.hpp"
 
 using namespace std;
 
-void sumASCII();
+int sumASCII(string str);
 
 int main() {
     char a = 'A';
@@ -19,8 +20,25 @@ int main() {
     int b = 66;
     cout << b << endl;
     cout << (char) b << endl;
-    
 
+    sumASCII("536B9DFC93AF");
+    sumASCII("1DA9D64D02A0");
+    sumASCII("666D109AA22E");
+    sumASCII("E1D2665B21EA");
+
+    return 0;
+}
+
+int sumASCII(string str)
+{
+    const char *cstr = str.c_str();
+
+    int sum = 0;
+    for(int i = 0; i < str.size(); i++)
+    {
+        sum += (int)cstr[i];
+    }
+    cout << sum << endl;
     return 0;
 }
 
