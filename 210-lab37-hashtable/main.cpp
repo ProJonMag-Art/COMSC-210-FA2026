@@ -1,7 +1,16 @@
 
+// COMSC-210 | Lab 37 | Jonvianney Maglasang
+
+// Started December 3, 2026 at 2:56 PM
+// Finished December 3, 2026 at 
+
 #include <iostream>
+#include <string>
+#include "ezreadwrite.hpp"
+
 using namespace std;
 
+void sumASCII();
 
 int main() {
     char a = 'A';
