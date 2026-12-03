@@ -14,11 +14,19 @@ using namespace std;
 int sumASCII(string str);
 
 int main() {
-    int filePos = 0;
+    int filePos, filePosBuffer, totalSum = 0;
     string file = "data.txt";
 
-    sumASCII(readReturn<string>(file, filePos));
-    sumASCII(readReturn<string>(file, filePos));
+    // While the previous file pos != current file pos (which means we were able to read a piece of data from the file, and we are not at the end of the readFile)
+    //do
+    //{
+    for(int i = 0; i < 10; i++)
+    {
+        filePosBuffer = filePos;
+        totalSum += sumASCII(readReturn<string>(file, filePos));
+        cout << totalSum << " " << filePosBuffer << " " <<filePos << endl;
+    }
+    //} while(filePosBuffer != filePos);
 
     /*
     sumASCII("536B9DFC93AF");

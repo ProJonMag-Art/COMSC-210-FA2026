@@ -39,10 +39,17 @@ Data readReturn(string filename, int &position)
 
     // Assign the next piece of read data to a temp, then return that piece of data
     Data temp;
-    readFile >> temp;
 
-    position = readFile.tellg();
+    // If we can still read some kind of value from the file (If we are not at the end of the file)
+    if(readFile >> temp)
+    {
+        position = readFile.tellg();
+        readFile.close();
 
+        return temp;
+    }
+
+    readFile.close();
     return temp;
 }
 
