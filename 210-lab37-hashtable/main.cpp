@@ -14,17 +14,18 @@ using namespace std;
 int sumASCII(string str);
 
 int main() {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
+    int filePos = 0;
+    string file = "data.txt";
 
+    sumASCII(readReturn<string>(file, filePos));
+    sumASCII(readReturn<string>(file, filePos));
+
+    /*
     sumASCII("536B9DFC93AF");
     sumASCII("1DA9D64D02A0");
     sumASCII("666D109AA22E");
     sumASCII("E1D2665B21EA");
+    */
 
     return 0;
 }
