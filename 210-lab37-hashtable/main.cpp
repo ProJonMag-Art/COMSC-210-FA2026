@@ -14,26 +14,17 @@ using namespace std;
 int sumASCII(string str);
 
 int main() {
-    int filePos, filePosBuffer, totalSum = 0;
+    int filePos = 0, filePosBuffer = 0, totalSum = 0;
     string file = "data.txt";
 
     // While the previous file pos != current file pos (which means we were able to read a piece of data from the file, and we are not at the end of the readFile)
-    //do
-    //{
-    for(int i = 0; i < 10; i++)
+    // This works because my custom readReturn function doesn't update position if readFile >> temp fails
+    do
     {
         filePosBuffer = filePos;
         totalSum += sumASCII(readReturn<string>(file, filePos));
-        cout << totalSum << " " << filePosBuffer << " " <<filePos << endl;
-    }
-    //} while(filePosBuffer != filePos);
-
-    /*
-    sumASCII("536B9DFC93AF");
-    sumASCII("1DA9D64D02A0");
-    sumASCII("666D109AA22E");
-    sumASCII("E1D2665B21EA");
-    */
+        cout << totalSum << " " << filePosBuffer << " " << filePos << endl;
+    } while(filePosBuffer != filePos);
 
     return 0;
 }
@@ -47,8 +38,8 @@ int sumASCII(string str)
     {
         sum += (int)cstr[i];
     }
-    cout << sum << endl;
-    return 0;
+    //cout << sum << endl;
+    return sum;
 }
 
 /* 

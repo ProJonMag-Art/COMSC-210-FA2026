@@ -43,10 +43,8 @@ Data readReturn(string filename, int &position)
     // If we can still read some kind of value from the file (If we are not at the end of the file)
     if(readFile >> temp)
     {
+        //readFile >> temp;
         position = readFile.tellg();
-        readFile.close();
-
-        return temp;
     }
 
     readFile.close();
