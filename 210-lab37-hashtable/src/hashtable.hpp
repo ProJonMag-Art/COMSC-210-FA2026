@@ -36,4 +36,17 @@ struct HashTable
             this->table.insert(input);
         }
     }
+
+    void printTable()
+    {
+        for(auto a = this->table.begin(); a != this->table.end(); ++a)
+        {
+            cout << "Hash: " << a->first << endl << "List Values: ";
+            for(auto b = a->second.begin(); b != a->second.end(); ++b)
+            {
+                cout << *b << " ";
+            }
+            cout << endl;
+        }
+    }
 };

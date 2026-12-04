@@ -2,11 +2,8 @@
 // COMSC-210 | Lab 37 | Jonvianney Maglasang
 
 // Started December 3, 2026 at 2:56 PM
-// Finished December 3, 2026 at 
+// Finished December 3, 2026 at 8:17PM
 
-#include <iostream>
-#include <string>
-#include <vector>
 #include "src/readwrite.hpp"
 #include "src/hashtable.hpp"
 
@@ -44,6 +41,8 @@ int main() {
         tempPair = {hash, tempList};
         table.insert(tempPair);
     }
+
+    table.printTable();
 
     return 0;
 }
