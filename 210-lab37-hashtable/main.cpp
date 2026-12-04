@@ -7,9 +7,13 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "ezreadwrite.hpp"
+#include "src/readwrite.hpp"
+#include "src/hashtable.hpp"
 
 using namespace std;
+
+// Random huge prime number for the hash function
+const int prime = 1618033;
 
 int sumASCII(string str);
 
