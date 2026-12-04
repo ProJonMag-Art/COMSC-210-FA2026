@@ -12,6 +12,21 @@ struct HashTable
     map<int, list<string>> table;
 
     HashTable();
-    void insert(pair<int, list<string>> input);
-    pair<int, list<string>> genHash(int primeKey);
+
+    void insert(pair<int, list<string>> input)
+    {
+        auto ptr = this->table.find(input.first);
+        if(ptr != this->table.end()) // If the hash key already exists
+        {
+            // Assign front of current list's head to back of new list
+            input.second.push_back(ptr->second.front());
+
+            // Point the table's list head to the new ist's head
+            ptr->second.push_front(input.second.front());
+        } else // If the hash key doesn't already exist
+        {
+            // Simply inesert it into the map
+            this->table.insert(input);
+        }
+    }
 };
