@@ -16,6 +16,7 @@ using namespace std;
 const int prime = 1618033;
 
 int sumASCII(string str);
+int genHash(string input, int modValue);
 
 int main() {
     int filePos = 0, filePosBuffer = 0, totalSum = 0;
@@ -23,12 +24,21 @@ int main() {
 
     // While the previous file pos != current file pos (which means we were able to read a piece of data from the file, and we are not at the end of the readFile)
     // This works because my custom readReturn function doesn't update position if readFile >> temp fails
+    /*
     do
     {
         filePosBuffer = filePos;
         totalSum += sumASCII(readReturn<string>(file, filePos));
         cout << totalSum << " " << filePosBuffer << " " << filePos << endl;
     } while(filePosBuffer != filePos);
+    */
+
+    string tempStr = "";
+    for(int i = 0; i < 100; i++)
+    {
+        tempStr = readReturn<string>(file, filePos);
+        cout << tempStr << " Hashed: " << genHash(tempStr, prime) << endl;
+    }
 
     return 0;
 }
@@ -44,6 +54,12 @@ int sumASCII(string str)
     }
     //cout << sum << endl;
     return sum;
+}
+
+int genHash(string input, int modValue)
+{
+    int ASCII = sumASCII(input);
+    return (ASCII % modValue);
 }
 
 /* 
