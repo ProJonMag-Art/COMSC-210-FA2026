@@ -33,11 +33,16 @@ int main() {
     } while(filePosBuffer != filePos);
     */
 
-    string tempStr = "";
+    HashTable table;
+    list<string> tempList;
+    pair<int, list<string>> tempPair;
     for(int i = 0; i < 100; i++)
     {
-        tempStr = readReturn<string>(file, filePos);
-        cout << tempStr << " Hashed: " << genHash(tempStr, prime) << endl;
+        string tempStr = readReturn<string>(file, filePos);
+        int hash = genHash(tempStr, prime);
+        tempList.push_front(tempStr);
+        tempPair = {hash, tempList};
+        table.insert(tempPair);
     }
 
     return 0;
@@ -59,7 +64,15 @@ int sumASCII(string str)
 int genHash(string input, int modValue)
 {
     int ASCII = sumASCII(input);
-    return (ASCII % modValue);
+
+    // Modulo operator requires the first value to be bigger than the other, the if statement swaps return checks depending on the size of the ASCII value and the inputted modValue
+    if(modValue > ASCII)
+    {
+        return modValue % ASCII;
+    } else
+    {
+        return ASCII % modValue;
+    }
 }
 
 /* 
