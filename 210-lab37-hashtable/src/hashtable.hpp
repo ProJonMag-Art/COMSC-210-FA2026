@@ -1,6 +1,7 @@
 
 #pragma once
 
+#include <iostream>
 #include <string>
 #include <list>
 #include <map>
@@ -11,9 +12,15 @@ struct HashTable
 {
     map<int, list<string>> table;
 
-    HashTable();
+    HashTable()
+    {
+        list<string> emptyList;
+        pair<int, list<string>> emptyPair = {0, emptyList};
+        this->insert(emptyPair);
+        this->table.clear();
+    }
 
-    void insert(pair<int, list<string>> input)
+    void insert(pair<int, list<string>> &input)
     {
         auto ptr = this->table.find(input.first);
         if(ptr != this->table.end()) // If the hash key already exists
