@@ -36,7 +36,7 @@ struct HashTable
             this->table.insert(input);
         }
     }
-
+    
     void printTable()
     {
         for(auto a = this->table.begin(); a != this->table.end(); ++a)

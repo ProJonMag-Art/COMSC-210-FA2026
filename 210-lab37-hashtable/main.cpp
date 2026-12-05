@@ -101,13 +101,31 @@ int main() {
 
         case 4:
             {
-
+                cout << "\nWhat key record would you like to erase?: ";
+                cin >> choice;
+                if(table.table.find(choice) != table.table.end())
+                {
+                    cout << "Erasing: " << choice << " And it's associated values." << endl;
+                    table.table.erase(choice);
+                } else
+                {
+                    cout << "The key: " << choice << " was not found in the hash table." << endl;
+                }
                 break;
             }
 
         case 5:
             {
-
+                cout << "\nWhat key record would you like to modify?: ";
+                choice >> choice;
+                if(table.table.find(choice) != table.table.end())
+                {
+                    cout << "Erasing: " << choice << " And it's associated values." << endl;
+                    table.table.erase(choice);
+                } else
+                {
+                    cout << "The key: " << choice << " was not found in the hash table." << endl;
+                }
                 break;
             }
 
