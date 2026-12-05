@@ -46,7 +46,7 @@ struct HashTable
             {
                 cout << *b << " ";
             }
-            cout << endl;
+            cout << "\n" << endl;
         }
     }
 };

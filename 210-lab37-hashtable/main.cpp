@@ -1,8 +1,8 @@
 
 // COMSC-210 | Lab 37 | Jonvianney Maglasang
 
-// Started December 3, 2026 at 2:56 PM
-// Finished December 3, 2026 at 8:17PM
+// Started December 4, 2026 at 10:00 PM
+// Finished December 4, 2026 at 
 
 #include "src/readwrite.hpp"
 #include "src/hashtable.hpp"
@@ -35,14 +35,70 @@ int main() {
     pair<int, list<string>> tempPair;
     for(int i = 0; i < 100; i++)
     {
+        // Read first string from file and same to tempStr
         string tempStr = readReturn<string>(file, filePos);
         int hash = genHash(tempStr, prime);
         tempList.push_front(tempStr);
+
+        // Assign this round's tempList and temp hash key to a pair, then insert that key into the hash table
         tempPair = {hash, tempList};
         table.insert(tempPair);
     }
 
-    table.printTable();
+    // Menu stuff
+    int choice = 0;
+    do
+    {
+        do
+        {
+            cout << "\nChoices:\n [1] Print Table (100 entries)\n [2] Search for Key\n [3] Add a Key\n [4] Remove a Key [5] Modify a key\n [6] Exit\n" << endl << "Your Choice: ";
+            cin >> choice;
+        } while (choice < 1 || choice > 6);
+        
+        switch (choice)
+        {
+
+        case 1:
+            {
+                cout << "\nPrinting Table: ";
+                table.printTable();
+                break;
+            }
+
+        case 2:
+            {
+
+                break;
+            }
+
+        case 3:
+            {
+
+                break;
+            }
+
+        case 4:
+            {
+
+                break;
+            }
+
+        case 5:
+            {
+
+                break;
+            }
+
+        case 6:
+            {
+                cout << "Exiting Program.";
+                break;
+            }
+        
+        default:
+            break;
+        }
+    } while(choice != 6);
 
     return 0;
 }
