@@ -51,7 +51,7 @@ int main() {
     {
         do
         {
-            cout << "\nChoices:\n [1] Print Table (100 entries)\n [2] Search for Key\n [3] Add a Key\n [4] Remove a Key [5] Modify a key\n [6] Exit\n" << endl << "Your Choice: ";
+            cout << "\nChoices:\n [1] Print Table (100 entries)\n [2] Search for Key\n [3] Add a Key\n [4] Remove a Key\n [5] Modify a key\n [6] Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
@@ -67,7 +67,22 @@ int main() {
 
         case 2:
             {
-
+                cout << "\nWhat key would you like to search for?: ";
+                cin >> choice;
+                auto it = table.table.find(choice);
+                if(it != table.table.end())
+                {
+                    cout << "\nThe key: " << choice << " was found: " << endl;
+                    cout << "Key: " << it->first << " Values: ";
+                    for(auto i = it->second.begin(); i != it->second.end(); ++i)
+                    {
+                        cout << *i << " ";
+                    }
+                    cout << endl;
+                } else
+                {
+                    cout << "The key: " << choice << " was not found." << endl;
+                }
                 break;
             }
 
