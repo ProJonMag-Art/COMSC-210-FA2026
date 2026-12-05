@@ -111,21 +111,32 @@ int main() {
                 {
                     cout << "The key: " << choice << " was not found in the hash table." << endl;
                 }
+                choice = 0;
                 break;
             }
 
         case 5:
             {
                 cout << "\nWhat key record would you like to modify?: ";
-                choice >> choice;
+                cin >> choice;
+                auto it = table.table.find(choice);
                 if(table.table.find(choice) != table.table.end())
                 {
-                    cout << "Erasing: " << choice << " And it's associated values." << endl;
+                    // Save the list assocaited with key to delete
+                    tempList = table.table[choice];
+                    cout << "Replacing " << it->first << endl;
                     table.table.erase(choice);
+                    cout << "\nWhat value would you like to replace the key with?: ";
+                    cin >> choice;
+
+                    // Insert
+                    tempPair = {choice, tempList};
+                    table.insert(tempPair);
                 } else
                 {
                     cout << "The key: " << choice << " was not found in the hash table." << endl;
                 }
+                choice = 0;
                 break;
             }
 
