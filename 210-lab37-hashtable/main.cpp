@@ -51,7 +51,7 @@ int main() {
     {
         do
         {
-            cout << "\nChoices:\n [1] Print Table (100 entries)\n [2] Search for Key\n [3] Add a Key\n [4] Remove a Key\n [5] Modify a key\n [6] Exit\n" << endl << "Your Choice: ";
+            cout << "\nChoices:\n [1] Print Table (100 entries)\n [2] Search for Key\n [3] Add a Value\n [4] Remove a Key\n [5] Modify a key\n [6] Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
@@ -83,12 +83,19 @@ int main() {
                 {
                     cout << "The key: " << choice << " was not found." << endl;
                 }
+                choice = 0;
                 break;
             }
 
         case 3:
             {
-
+                string tempStr = "";
+                cout << "\nWhat value would you like to add?: ";
+                cin >> tempStr;
+                int hash = genHash(tempStr, prime);
+                tempList.push_front(tempStr);
+                tempPair = {hash, tempList};
+                table.insert(tempPair);
                 break;
             }
 
