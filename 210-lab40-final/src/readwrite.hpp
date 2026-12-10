@@ -22,7 +22,7 @@ void readToCont(string filename, Container &cont)
     while(readFile >> temp) // While we can retrieve a piece of data from the file
     {
         // Use which one applies to the container that you are using
-        cont.push_back(temp);
+        //cont.push_back(temp);
         cont.insert(temp);
     }
 

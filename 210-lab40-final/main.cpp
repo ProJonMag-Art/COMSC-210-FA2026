@@ -16,7 +16,7 @@ int main()
 
     Poly test = Poly();
 
-    readToCont<Poly, pair<vector<int>, long long>(filename, test);
+    readToCont<Poly, PolyComp>(filename, test);
 
     // Menu stuff
     int choice = 0;
@@ -24,7 +24,7 @@ int main()
     {
         do
         {
-            cout << "\nChoices:\n Exit\n" << endl << "Your Choice: ";
+            cout << "\nChoices:\n [1] Print Polynomial \n Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
