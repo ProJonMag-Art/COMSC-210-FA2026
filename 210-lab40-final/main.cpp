@@ -5,20 +5,21 @@
 // Finished December 9, 2026 at 
 
 #include <iostream>
-#include "src/readwrite.hpp"
-#include "polynomial.hpp"
+#include <fstream>
+#include <string>
+#include "src/polynomial.hpp"
 
 using namespace std;
 
-void readFile(string filename, Poly &cont);
+void readData(string filename, vector<Poly> &vec);
 
 int main()
 {
     int filePos = 0;
-    vector<Poly> polyRecords;
-    string filename = "data.txt";
+    vector<Poly> polyRecords = {};
+    string file = "data.txt";
 
-    Poly test = Poly();
+    readData(file, polyRecords);
 
     // Menu stuff
     int choice = 0;
@@ -35,7 +36,7 @@ int main()
 
         case 1:
             {
-                
+                polyRecords[1].print();
                 break;
             }
 
@@ -77,7 +78,7 @@ int main()
     return 0;
 }
 
-void readFile(string filename, Poly &cont)
+void readData(string filename, vector<Poly> &vec)
 {
     // Open readFile
     ifstream readFile(filename);
@@ -89,6 +90,7 @@ void readFile(string filename, Poly &cont)
     int vecSize = 0, tempExp = 0;
     vector<int> tempVec = {};
     long long tempCoeff = 0;
+    Poly temp = Poly();
     for(int i = 0; i < lineCnt; i++) // Loop for line count of file
     {
         // Read Coefficient value and vec size
@@ -99,7 +101,9 @@ void readFile(string filename, Poly &cont)
             readFile >> tempExp;
             tempVec.push_back(tempExp);
         }
-        cont.insert(tempVec, tempCoeff);
+
+        // Insert temp entry into the poly container
+        vec[i].insert(tempVec, tempCoeff);
     }
     
 

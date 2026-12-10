@@ -13,8 +13,9 @@ struct Poly
     int maxDegree;
     int compCnt;
 
-    Poly(int deg = 0, int cnt = 0)
+    Poly(vector<int> iexps = {}, long long icoeff = 0, int deg = 0, int cnt = 0)
     {
+        this->insert(iexps, icoeff);
         this->maxDegree = deg;
         this->compCnt = cnt;
     }
