@@ -27,7 +27,7 @@ int main()
     {
         do
         {
-            cout << "\nChoices:\n [1] Print Polynomial \n Exit\n" << endl << "Your Choice: ";
+            cout << "\nChoices:\n [1] Print Polynomial \n [6] Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
@@ -36,7 +36,10 @@ int main()
 
         case 1:
             {
-                polyRecords[1].print();
+                for(int i = 0; i < 20; i++)
+                {
+                    polyRecords[i].print();
+                }
                 break;
             }
 
@@ -90,7 +93,7 @@ void readData(string filename, vector<Poly> &vec)
     int vecSize = 0, tempExp = 0;
     vector<int> tempVec = {};
     long long tempCoeff = 0;
-    Poly temp = Poly();
+    Poly tempPoly = Poly();
     for(int i = 0; i < lineCnt; i++) // Loop for line count of file
     {
         // Read Coefficient value and vec size
@@ -101,9 +104,10 @@ void readData(string filename, vector<Poly> &vec)
             readFile >> tempExp;
             tempVec.push_back(tempExp);
         }
+        tempPoly.insert(tempVec, tempCoeff);
 
         // Insert temp entry into the poly container
-        vec[i].insert(tempVec, tempCoeff);
+        vec.push_back(tempPoly);
     }
     
 

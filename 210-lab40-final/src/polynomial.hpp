@@ -29,12 +29,13 @@ struct Poly
             // Loops through the exponent vector size and prints all of the nonzero variables
             for(int i = 0; i < it->first.size(); i++)
             {
-                // Prints variable index based on vector position
-                cout << " x^" << i;
                 if(it->first[i] != 0)
                 {
+                    // Prints variable index based on vector position
+                    cout << " x_" << i << "^";
+                    
                     // Prints exponent value
-                    cout << it->second;
+                    cout << it->first[i];
                 }
             }
         }
