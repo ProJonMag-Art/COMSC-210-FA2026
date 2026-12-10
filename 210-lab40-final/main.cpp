@@ -6,11 +6,71 @@
 
 #include <iostream>
 #include "src/readwrite.hpp"
+#include "polynomial.hpp"
 
 using namespace std;
 
 int main()
 {
+    string filename = "data.txt";
+
+    Poly test = Poly();
+
+    readToCont<Poly, pair<vector<int>, long long>(filename, test);
+
+    // Menu stuff
+    int choice = 0;
+    do
+    {
+        do
+        {
+            cout << "\nChoices:\n Exit\n" << endl << "Your Choice: ";
+            cin >> choice;
+        } while (choice < 1 || choice > 6);
+        
+        switch (choice)
+        {
+
+        case 1:
+            {
+                
+                break;
+            }
+
+        case 2:
+            {
+                
+                break;
+            }
+
+        case 3:
+            {
+
+                break;
+            }
+
+        case 4:
+            {
+                
+                break;
+            }
+
+        case 5:
+            {
+                
+                break;
+            }
+
+        case 6:
+            {
+                cout << "Exiting Program.";
+                break;
+            }
+        
+        default:
+            break;
+        }
+    } while(choice != 6);
 
     return 0;
 }
