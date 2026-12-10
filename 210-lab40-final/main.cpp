@@ -10,7 +10,7 @@
 
 using namespace std;
 
-
+void readFile(string filename, Poly &cont);
 
 int main()
 {
@@ -19,8 +19,6 @@ int main()
     string filename = "data.txt";
 
     Poly test = Poly();
-
-    PolyComp temp = readReturn<PolyComp>(filename, filePos);
 
     // Menu stuff
     int choice = 0;
@@ -77,4 +75,33 @@ int main()
     } while(choice != 6);
 
     return 0;
+}
+
+void readFile(string filename, Poly &cont)
+{
+    // Open readFile
+    ifstream readFile(filename);
+
+    // Get line count of file
+    int lineCnt = 0;
+    readFile >> lineCnt;
+
+    int vecSize = 0, tempExp = 0;
+    vector<int> tempVec = {};
+    long long tempCoeff = 0;
+    for(int i = 0; i < lineCnt; i++) // Loop for line count of file
+    {
+        // Read Coefficient value and vec size
+        readFile >> tempCoeff >> vecSize;
+        for(int j = 0; j < vecSize; j++) // Loop for vec size
+        {
+            // Append individual values to a vector
+            readFile >> tempExp;
+            tempVec.push_back(tempExp);
+        }
+        cont.insert(tempVec, tempCoeff);
+    }
+    
+
+    readFile.close();
 }

@@ -7,17 +7,6 @@
 
 using namespace std;
 
-struct PolyComp
-{
-    pair<vector<int>, long long> vals;
-
-    PolyComp(vector<int> exps, long long coeff)
-    {
-        this->vals.first = exps;
-        this->vals.second = coeff;
-    }
-};
-
 struct Poly
 {
     map<vector<int>, long long> comps;
@@ -50,14 +39,14 @@ struct Poly
         }
     }
 
-    auto find(PolyComp entry)
+    auto find(pair<vector<int>, long long> entry)
     {
         // Loop through vector key
         for(auto it = this->comps.begin(); it != this->comps.end(); ++it)
         {
             for(int i = 0; i < it->first.size(); i++)
             {
-                if(it->first[i] == entry.vals.first[i])
+                if(it->first[i] == entry.first[i])
                 {
                     return it;
                 }
@@ -67,8 +56,9 @@ struct Poly
         return this->comps.end();
     }
 
-    void insert(PolyComp entry)
+    void insert(vector<int> exps, long long coeff)
     {
-        this->comps.insert(entry.vals);
+        pair<vector<int>, long long> entry = {exps, coeff};
+        this->comps.insert(entry);
     }
 };
