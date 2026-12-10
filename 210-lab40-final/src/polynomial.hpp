@@ -34,14 +34,16 @@ struct Poly
     {
         for(auto it = this->comps.begin(); it != this->comps.end(); ++it)
         {
-            cout << "Polynomial Values: " << it->second;
+            cout << "\nPolynomial Values: " << it->second;
 
             // Loops through the exponent vector size and prints all of the nonzero variables
             for(int i = 0; i < it->first.size(); i++)
             {
-                cout << " x^";
+                // Prints variable index based on vector position
+                cout << " x^" << i;
                 if(it->first[i] != 0)
                 {
+                    // Prints exponent value
                     cout << it->second;
                 }
             }

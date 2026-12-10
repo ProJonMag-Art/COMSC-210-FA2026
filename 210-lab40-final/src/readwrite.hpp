@@ -3,6 +3,7 @@
 
 #include <fstream>
 #include <string>
+#include "polynomial.hpp"
 
 using namespace std;
 

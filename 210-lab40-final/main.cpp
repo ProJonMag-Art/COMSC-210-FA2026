@@ -10,13 +10,17 @@
 
 using namespace std;
 
+
+
 int main()
 {
+    int filePos = 0;
+    vector<Poly> polyRecords;
     string filename = "data.txt";
 
     Poly test = Poly();
 
-    readToCont<Poly, PolyComp>(filename, test);
+    PolyComp temp = readReturn<PolyComp>(filename, filePos);
 
     // Menu stuff
     int choice = 0;
