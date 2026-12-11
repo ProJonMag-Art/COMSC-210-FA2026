@@ -57,7 +57,7 @@ int main()
 
         case 3:
             {
-                cout << "\nMax degree of polynomial: " <<polynomial.maxDegree << ", Number of components in polynomial: " << polynomial.compCnt;
+                cout << "\nMax degree of polynomial: " << polynomial.maxDegree << ", Number of components in polynomial: " << polynomial.compCnt;
                 break;
             }
 

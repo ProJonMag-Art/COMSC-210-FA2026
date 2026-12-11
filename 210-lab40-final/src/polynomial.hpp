@@ -16,7 +16,7 @@ struct Poly
     Poly(vector<int> iexps = {}, long long icoeff = 0, int deg = 0, int cnt = 0)
     {
         this->insert(iexps, icoeff);
-        this->comps.clear();
+        this->comps.clear(); // Get rid of the extra initialized values
         this->maxDegree = deg;
         this->compCnt = cnt;
     }
@@ -66,5 +66,24 @@ struct Poly
     {
         pair<vector<int>, long long> entry = {exps, coeff};
         this->comps.insert(entry);
+        this->update();
+    }
+
+    void update()
+    {
+        vector<int> vec = this->comps.begin()->first;
+        int vecSum = 0, compSum = 0;
+        for(int i = 0; i < vec.size(); i++)
+        {
+            vecSum += vec[i];
+        }
+
+        for(auto it = this->comps.begin(); it != this->comps.end(); ++it)
+        {
+            compSum++;
+        }
+
+        this->maxDegree = vecSum;
+        this->compCnt = compSum;
     }
 };
