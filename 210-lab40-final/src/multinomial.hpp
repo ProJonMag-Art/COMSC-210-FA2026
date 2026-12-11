@@ -3,6 +3,7 @@
 
 #include <stack>
 #include <vector>
+#include <iostream>
 
 using namespace std;
 
@@ -27,11 +28,12 @@ struct Multinomial
 
     Multinomial(int iDeg = 0, int iCnt = 0)
     {
+        // Degree, Count
         this->maxDegree = iDeg;
         this->compCount = iCnt;
     }
 
-    vector<int> calculateExps()
+    void calculateExps()
     {
         stack<State> stack;
         vector<State> initial;
@@ -53,10 +55,15 @@ struct Multinomial
         // Generate related objects based on the constraint: vec sum = maxDegree
         for(int i = 0; i < this->maxDegree; i++)
         {
-            int remDegree = initial.remainingDeg - i;
-            vector<int> temp = initial.exps;
-            temp.push_back(this->maxDegree - i);
+            int remDegree = this->maxDegree - initial.remainingDeg;
+            vector<int> temp = initial.exps; // {i}
+            temp.push_back(this->maxDegree - i); // {i, j}
             State tempState = State(remDegree, initial.currentVar + 1, temp);
+            for(int i = 0; i < temp.size(); i++)
+            {
+                cout << temp.size() << " ";
+            }
+            cout << endl;
         }
         
 

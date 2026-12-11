@@ -30,7 +30,7 @@ int main()
     {
         do
         {
-            cout << "\nChoices:\n [1] Print Polynomial \n [2] Print Factorial \n [3] Print Polynomial data \n [6] Exit\n" << endl << "Your Choice: ";
+            cout << "\nChoices:\n [1] Print Polynomial \n [2] Print Factorial \n [3] Print Polynomial data \n [4] Expand Multinomial \n [6] Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
@@ -64,7 +64,22 @@ int main()
 
         case 4:
             {
-                
+                int deg = 0, comp = 0;
+                do
+                {
+                    cout << "\nWhat degree multinomial is it?: ";
+                    cin >> deg;
+                } while (deg < 0);
+
+                do
+                {
+                    cout << "\nHow many components does it have?: ";
+                    cin >> comp;
+                } while (comp < 0);
+
+                Multinomial multi = Multinomial(deg, comp);
+                multi.calculateExps();
+
                 break;
             }
 
