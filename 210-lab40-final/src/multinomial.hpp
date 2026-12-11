@@ -3,7 +3,6 @@
 
 #include <stack>
 #include <vector>
-#include <set>
 
 using namespace std;
 
@@ -13,11 +12,11 @@ struct State
     int remainingDeg;
     int currentVar;
 
-    State(int iDeg = 0, int iVar = 0)
+    State(int iDeg = 0, int iVar = 0, vector<int> iExps = {})
     {
         this->remainingDeg = iDeg;
         this->currentVar = iVar;
-        this->exps.push_back(this->remainingDeg);
+        this->exps = iExps;
     }
 };
 
@@ -35,22 +34,19 @@ struct Multinomial
     vector<int> calculateExps()
     {
         stack<vector<int>> stack;
-        set<vector<int>> visited;
-        State initial = State(this->maxDegree, this->compCount);
+        State initial = State(this->maxDegree, 0);
         
     }
 
-    vector<int> visit(stack<vector<int>> &stack, set<vector<int>> &visited, State initial)
+    vector<int> visit(stack<vector<int>> &stack, State initial)
     {
-        // If this is a new state add to stack
-        if(visited.find(initial.exps) != visited.end())
+        stack.push(initial.exps);
+        vector<int> tempVec(this->compCount, 0);
+        for(int i = 0; i < this->compCount; i++)
         {
-            stack.push(initial.exps);
+            
         }
 
-        //State temp = {initial, , stack.top()};
-
-        //this->visit(stack, visited, );
-        stack.pop()
+        stack.pop();
     }
 };
