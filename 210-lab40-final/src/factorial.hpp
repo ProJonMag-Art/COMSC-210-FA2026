@@ -25,7 +25,7 @@ struct FactorialHash
         } else
         {
             long long output = factorial(num - 1);
-            cache.insert({num - 1, static_cast<long long>(num * factorial(num - 1))});
+            cache.insert({num - 1, static_cast<long long>(num * output)});
             return num * output;
         }
     }
