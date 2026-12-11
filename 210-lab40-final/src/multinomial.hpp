@@ -3,6 +3,7 @@
 
 #include <stack>
 #include <vector>
+#include <set>
 
 using namespace std;
 
@@ -34,8 +35,22 @@ struct Multinomial
     vector<int> calculateExps()
     {
         stack<vector<int>> stack;
-        vector<vector<int>> visited;
+        set<vector<int>> visited;
         State initial = State(this->maxDegree, this->compCount);
         
+    }
+
+    vector<int> visit(stack<vector<int>> &stack, set<vector<int>> &visited, State initial)
+    {
+        // If this is a new state add to stack
+        if(visited.find(initial.exps) != visited.end())
+        {
+            stack.push(initial.exps);
+        }
+
+        //State temp = {initial, , stack.top()};
+
+        //this->visit(stack, visited, );
+        stack.pop()
     }
 };
