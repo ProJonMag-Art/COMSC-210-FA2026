@@ -12,11 +12,10 @@ struct State
     int remainingDeg;
     int currentVar;
 
-    State(int iDeg = 0, int iVar = 0, vector<int> iExps = {})
+    State(int iDeg = 0, int iVar = 0)
     {
         this->remainingDeg = iDeg;
         this->currentVar = iVar;
-        this->exps = iExps;
     }
 };
 
@@ -33,19 +32,25 @@ struct Multinomial
 
     vector<int> calculateExps()
     {
-        stack<vector<int>> stack;
+        stack<State> stack;
         State initial = State(this->maxDegree, 0);
         
     }
 
-    vector<int> visit(stack<vector<int>> &stack, State initial)
+    vector<int> visit(stack<State> &stack, State initial)
     {
-        stack.push(initial.exps);
-        vector<int> tempVec(this->compCount, 0);
-        for(int i = 0; i < this->compCount; i++)
+        // Push State object
+        stack.push(initial);
+
+        // Generate related objects based on the constraint: vec sum = maxDegree
+        for(int i = 0; i < this->maxDegree; i++)
         {
-            
+            int remDegree = initial.remainingDeg - i;
+            vector<int> temp;
+            temp.push_back(this->maxDegree - i);
+            State temp = State(remDegree, 0, temp);
         }
+        
 
         stack.pop();
     }
