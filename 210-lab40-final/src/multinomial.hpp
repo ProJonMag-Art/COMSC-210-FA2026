@@ -12,10 +12,11 @@ struct State
     int remainingDeg;
     int currentVar;
 
-    State(int iDeg = 0, int iVar = 0)
+    State(int iDeg = 0, int iVar = 0, vector<int> iExps = {})
     {
         this->remainingDeg = iDeg;
         this->currentVar = iVar;
+        this->exps = iExps;
     }
 };
 
@@ -33,11 +34,18 @@ struct Multinomial
     vector<int> calculateExps()
     {
         stack<State> stack;
-        State initial = State(this->maxDegree, 0);
+        vector<State> initial;
+        for(int i = 0; i < this->maxDegree; i++)
+        {
+            // Push {i}
+            initial.push_back(State(i, 0));
+
+            this->visit(stack, initial[i]);
+        }
         
     }
 
-    vector<int> visit(stack<State> &stack, State initial)
+    void visit(stack<State> &stack, State initial)
     {
         // Push State object
         stack.push(initial);
@@ -46,9 +54,9 @@ struct Multinomial
         for(int i = 0; i < this->maxDegree; i++)
         {
             int remDegree = initial.remainingDeg - i;
-            vector<int> temp;
+            vector<int> temp = initial.exps;
             temp.push_back(this->maxDegree - i);
-            State temp = State(remDegree, 0, temp);
+            State tempState = State(remDegree, initial.currentVar + 1, temp);
         }
         
 
