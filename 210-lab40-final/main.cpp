@@ -8,18 +8,19 @@
 #include <fstream>
 #include <string>
 #include "src/polynomial.hpp"
+#include "src/factorial.hpp"
 
 using namespace std;
 
-void readData(string filename, vector<Poly> &vec);
+void readData(string filename, Poly &cont);
 
 int main()
 {
     int filePos = 0;
-    vector<Poly> polyRecords = {};
+    Poly polynomial = Poly();
     string file = "data.txt";
 
-    readData(file, polyRecords);
+    readData(file, polynomial);
 
     // Menu stuff
     int choice = 0;
@@ -36,10 +37,7 @@ int main()
 
         case 1:
             {
-                for(int i = 0; i < 20; i++)
-                {
-                    polyRecords[i].print();
-                }
+                polynomial.print();
                 break;
             }
 
@@ -81,7 +79,7 @@ int main()
     return 0;
 }
 
-void readData(string filename, vector<Poly> &vec)
+void readData(string filename, Poly &cont)
 {
     // Open readFile
     ifstream readFile(filename);
@@ -105,9 +103,6 @@ void readData(string filename, vector<Poly> &vec)
             tempVec.push_back(tempExp);
         }
         tempPoly.insert(tempVec, tempCoeff);
-
-        // Insert temp entry into the poly container
-        vec.push_back(tempPoly);
     }
     
 

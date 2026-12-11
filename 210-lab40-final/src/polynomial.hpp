@@ -38,7 +38,9 @@ struct Poly
                     cout << it->first[i];
                 }
             }
+            cout << " + ";
         }
+        cout << endl;
     }
 
     auto find(pair<vector<int>, long long> entry)
