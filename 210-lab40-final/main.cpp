@@ -91,11 +91,11 @@ void readData(string filename, vector<Poly> &vec)
     readFile >> lineCnt;
 
     int vecSize = 0, tempExp = 0;
-    vector<int> tempVec = {};
     long long tempCoeff = 0;
     Poly tempPoly = Poly();
     for(int i = 0; i < lineCnt; i++) // Loop for line count of file
     {
+        vector<int> tempVec = {};
         // Read Coefficient value and vec size
         readFile >> tempCoeff >> vecSize;
         for(int j = 0; j < vecSize; j++) // Loop for vec size
