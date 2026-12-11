@@ -9,6 +9,7 @@
 #include <string>
 #include "src/polynomial.hpp"
 #include "src/factorial.hpp"
+#include "src/multinomial.hpp"
 
 using namespace std;
 
@@ -57,7 +58,7 @@ int main()
 
         case 3:
             {
-                cout << "\nMax degree of polynomial: " << polynomial.maxDegree << ", Number of components in polynomial: " << polynomial.compCnt;
+                cout << "\nMax degree of polynomial: " << polynomial.maxDegree << ", Number of components in polynomial: " << polynomial.compCount;
                 break;
             }
 

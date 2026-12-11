@@ -11,14 +11,14 @@ struct Poly
 {
     map<vector<int>, long long> comps;
     int maxDegree;
-    int compCnt;
+    int compCount;
 
     Poly(vector<int> iexps = {}, long long icoeff = 0, int deg = 0, int cnt = 0)
     {
         this->insert(iexps, icoeff);
         this->comps.clear(); // Get rid of the extra initialized values
         this->maxDegree = deg;
-        this->compCnt = cnt;
+        this->compCount = cnt;
     }
 
     void print()
@@ -84,6 +84,6 @@ struct Poly
         }
 
         this->maxDegree = vecSum;
-        this->compCnt = compSum;
+        this->compCount = compSum;
     }
 };
