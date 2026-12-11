@@ -18,6 +18,7 @@ int main()
 {
     int filePos = 0;
     Poly polynomial = Poly();
+    FactorialHash hash = FactorialHash();
     string file = "data.txt";
 
     readData(file, polynomial);
@@ -28,7 +29,7 @@ int main()
     {
         do
         {
-            cout << "\nChoices:\n [1] Print Polynomial \n [2] Print Factorial [6] Exit\n" << endl << "Your Choice: ";
+            cout << "\nChoices:\n [1] Print Polynomial \n [2] Print Factorial \n [3] Print Polynomial data \n [6] Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
@@ -43,13 +44,20 @@ int main()
 
         case 2:
             {
-                
+                int temp = 0;
+                do
+                {
+                    cout << "What factorial would you like to calculate?: ";
+                    cin >> temp;
+                } while (temp < 0);
+
+                cout << hash.factorial(temp);
                 break;
             }
 
         case 3:
             {
-
+                cout << "\nMax degree of polynomial: " <<polynomial.maxDegree << ", Number of components in polynomial: " << polynomial.compCnt;
                 break;
             }
 
