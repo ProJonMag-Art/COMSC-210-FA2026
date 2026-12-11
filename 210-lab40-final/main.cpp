@@ -1,8 +1,8 @@
 
 // COMSC-210 | Lab 40 | Jonvianney Maglasang
 
-// Started December 9, 2026 at 5:30 PM
-// Finished December 9, 2026 at 
+// Started December 11, 2026 at 1:47 PM
+// Finished December 11, 2026 at 
 
 #include <iostream>
 #include <fstream>
@@ -111,7 +111,6 @@ void readData(string filename, Poly &cont)
         }
         cont.insert(tempVec, tempCoeff);
     }
-    
 
     readFile.close();
 }
