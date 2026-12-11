@@ -16,15 +16,17 @@ struct Poly
     Poly(vector<int> iexps = {}, long long icoeff = 0, int deg = 0, int cnt = 0)
     {
         this->insert(iexps, icoeff);
+        this->comps.clear();
         this->maxDegree = deg;
         this->compCnt = cnt;
     }
 
     void print()
     {
+        cout << "\nPolynomial Values: ";
         for(auto it = this->comps.begin(); it != this->comps.end(); ++it)
         {
-            cout << "\nPolynomial Values: " << it->second;
+            cout << it->second << "(";
 
             // Loops through the exponent vector size and prints all of the nonzero variables
             for(int i = 0; i < it->first.size(); i++)
@@ -38,9 +40,9 @@ struct Poly
                     cout << it->first[i];
                 }
             }
-            cout << " + ";
+            cout << " ) + ";
         }
-        cout << endl;
+        cout << "0" << endl;
     }
 
     auto find(pair<vector<int>, long long> entry)
