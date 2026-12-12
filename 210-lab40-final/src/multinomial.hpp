@@ -49,14 +49,6 @@ struct Multinomial
         }
 
         this->visit(stack, cont);
-        for(int i = 0; i < cont.size(); i++)
-        {
-            for(int j = 0; j < cont[i].size(); j++)
-            {
-                cout << cont[i][j] << " ";
-            }
-            cout << endl;
-        }
     }
 
     void visit(stack<State> &stack, vector<vector<int>> &cont)
@@ -68,16 +60,16 @@ struct Multinomial
             stack.pop();
         
             // If the currentVar isn't at our max capacity
-            if(newVar <= this->compCount)
+            if(newVar < this->compCount)
             {
                 // Generate generate vector objects that give the next value of the current vector: vec sum = maxDegree
-                vector<int> temp = initial.exps;
-                for(int i = 0; i <= initial.remainingDeg; i++)
+                for(int i = 0; i < initial.remainingDeg; i++)
                 {
+                    vector<int> temp = initial.exps;
                     int newRem = initial.remainingDeg - i;
                     // Push {0}, {1}, {2}, ... {maxDegree}
 
-                    temp.push_back(initial.remainingDeg);
+                    temp.push_back(newRem);
                     State newState = State(newRem, newVar, temp);
                     stack.push(newState);
 
