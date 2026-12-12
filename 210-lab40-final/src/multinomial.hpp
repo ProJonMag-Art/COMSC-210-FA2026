@@ -45,41 +45,50 @@ struct Multinomial
             temp.push_back(maxDegree - i);
             initial.push_back(State(i, 0, temp));
 
-            this->visit(stack, initial[i], cont);
+            stack.push(initial[i]);
+        }
+
+        this->visit(stack, cont);
+        for(int i = 0; i < cont.size(); i++)
+        {
+            for(int j = 0; j < cont[i].size(); j++)
+            {
+                cout << cont[i][j] << " ";
+            }
+            cout << endl;
         }
     }
 
-    vector<int> visit(stack<State> &stack, State initial, vector<vector<int>> &cont)
+    void visit(stack<State> &stack, vector<vector<int>> &cont)
     {
-        // Push State object
-        stack.push(initial);
-        int newVar = initial.currentVar + 1;
-        stack.pop();
-        
-        if(newVar <= this->compCount)
+        while(stack.size() != 0)
         {
-            // Generate generate vector objects that give the next value of the current vector: vec sum = maxDegree
-            vector<int> temp = initial.exps;
-            cout << "For: " << initial.exps[0] << endl;
-            for(int i = 0; i <= initial.remainingDeg; i++)
+            State initial = stack.top();
+            int newVar = initial.currentVar + 1;
+            stack.pop();
+        
+            // If the currentVar isn't at our max capacity
+            if(newVar <= this->compCount)
             {
-                int newRem = initial.remainingDeg - i;
-                // Push {0}, {1}, {2}, ... {maxDegree}
-
-                temp.push_back(initial.remainingDeg);
-                State newState = State(newRem, newVar, temp);
-                if(temp.size() == this->compCount)
+                // Generate generate vector objects that give the next value of the current vector: vec sum = maxDegree
+                vector<int> temp = initial.exps;
+                for(int i = 0; i <= initial.remainingDeg; i++)
                 {
-                    cont.push_back(temp);
-                }
+                    int newRem = initial.remainingDeg - i;
+                    // Push {0}, {1}, {2}, ... {maxDegree}
 
-                cout << newRem << endl;
+                    temp.push_back(initial.remainingDeg);
+                    State newState = State(newRem, newVar, temp);
+                    stack.push(newState);
 
-                // Move this outside, and then save all temps from this loop into its own vector and loop through those
+                    // If the vector size is maxed out, save those exp values
+                    if(temp.size() == this->compCount)
+                    {
+                        cont.push_back(temp);
+                    }
                 
+                }
             }
         }
-        
-        return {};
     }
 };
