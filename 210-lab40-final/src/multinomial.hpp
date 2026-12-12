@@ -104,4 +104,6 @@ struct Multi
         }
         return temp;
     }
+
+    void print();
 };

@@ -73,7 +73,9 @@ int main()
 
         case 2:
             {
-                
+                int choice = 0;
+                cout << "There are: " << polyRec.size() << " records saved on file." << endl;
+                cout << "Which would you like to print?: ";
                 break;
             }
 
@@ -161,7 +163,18 @@ void writePoly(string filename, vector<Poly> cont)
     writeFile << objCount << endl;
     for(int i = 0; i < objCount; i++)
     {
+        // Save size and component counts aka monomial count of the polynomial
         int objSize = cont[i].compCount;
+        writeFile << objSize << endl;
+        writeFile << cont[i].compCount << endl;
 
+        for(auto it = cont[i].comps.begin(); it != cont[i].comps.begin(); ++it)
+        {
+            writeFile << " " << it->second;
+            for(int j = 0; j < it->first.size(); j++)
+            {
+                writeFile << " " << it->first[j];
+            }
+        }
     }
 }
