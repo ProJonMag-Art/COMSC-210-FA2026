@@ -16,9 +16,6 @@ using namespace std;
 void readPoly(string filename, vector<Poly> &cont);
 void writePoly(string filename, vector<Poly> cont);
 
-void readMulti();
-void writeMulti();
-
 int main()
 {
     int filePos = 0;
@@ -37,12 +34,11 @@ int main()
     {
         do
         {
-            cout << "\nChoices:\n [1] Add a Multinomial/Polynomial to Local Record" << endl;
-            cout << "[2] Print a Polynomial/Multinomial Record from File" << endl;
-            cout << "[3] Print a File Record's Secondary Member Data" << endl;
+            cout << "\nChoices:\n[1] Turn Multinomial Input to Polynomial Record and Save it to Local Record" << endl;
+            cout << "[2] Print a Polynomial from File" << endl;
+            cout << "[3] Print a Polynomial's Secondary Member Data" << endl;
             cout << "[4] Compute Factorial and Save it to Hash" << endl;
-            cout << "[5] Save Local Records to File " << endl;
-            cout << "[6] Exit\n" << endl << "Your Choice: ";
+            cout << "[5] Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
@@ -60,28 +56,43 @@ int main()
 
                 do
                 {
-                    cout << "\nHow many components does it have?: ";
+                    cout << "\nHow many variables does it have?: ";
                     cin >> comp;
                 } while (comp < 0);
 
                 Multi multi = Multi(deg, comp);
                 multi.getPolyExps();
                 Poly newPoly = multi.convertToPoly(hash);
-                newPoly.print();
+                polyRec.push_back(newPoly);
+                
+                writePoly(polyFile, polyRec);
                 break;
             }
 
         case 2:
             {
                 int choice = 0;
-                cout << "There are: " << polyRec.size() << " records saved on file." << endl;
-                cout << "Which would you like to print?: ";
+                do
+                {
+                    cout << "There are: " << polyRec.size() << " records saved on file." << endl;
+                    cout << "Which would you like to print?: ";
+                } while (choice < 0 || choice > polyRec.size());
+
+                polyRec[choice].print();
+
                 break;
             }
 
         case 3:
             {
-                //cout << "\nMax degree of polynomial: " << polynomial.maxDegree << ", Number of components in polynomial: " << polynomial.compCount;
+                int choice = 0;
+                do
+                {
+                    cout << "There are: " << polyRec.size() << " records saved on file." << endl;
+                    cout << "Which would you like to print?: ";
+                } while (choice < 0 || choice > polyRec.size());
+                
+                cout << "\nMax degree of polynomial: " << polyRec[choice].maxDegree << ", Number of components in polynomial: " << polyRec[choice].compCount;
                 break;
             }
 
@@ -100,12 +111,6 @@ int main()
 
         case 5:
             {
-                cout << "Saving to files";
-                break;
-            }
-
-        case 6:
-            {
                 cout << "Exiting Program.";
                 break;
             }
@@ -113,7 +118,7 @@ int main()
         default:
             break;
         }
-    } while(choice != 6);
+    } while(choice != 5);
 
     return 0;
 }
