@@ -55,38 +55,17 @@ struct Multinomial
     {
         while(stack.size() != 0)
         {
+            // Remove first object from top and add its children to stack
             State initial = stack.top();
             int newVar = initial.currentVar + 1;
             stack.pop();
-        
-            // If the currentVar isn't at our max capacity
-            if(newVar < this->compCount)
+
+            cout << "For: " << initial.exps[initial.currentVar] << endl;
+            for(int i = initial.exps[initial.currentVar]; i < this->maxDegree - initial.exps[initial.currentVar]; i++)
             {
-                // Generate generate vector objects that give the next value of the current vector: vec sum = maxDegree
-                for(int i = 0; i < initial.remainingDeg; i++)
-                {
-                    vector<int> temp = initial.exps;
-                    int newRem = initial.remainingDeg - i;
-                    // Push {0}, {1}, {2}, ... {maxDegree}
-
-                    temp.push_back(newRem);
-                    State newState = State(newRem, newVar, temp);
-                    stack.push(newState);
-
-                    // If the vector size is maxed out, save those exp values
-                    if(temp.size() == this->compCount)
-                    {
-                        cont.push_back(temp);
-                    }
-                    
-                    for(int i = 0; i < temp.size(); i++)
-                    {
-                        cout << temp[i] << " ";
-                    }
-                    cout << endl;
-                
-                }
+                cout << i << " ";
             }
+            cout << endl;
         }
     }
 };
