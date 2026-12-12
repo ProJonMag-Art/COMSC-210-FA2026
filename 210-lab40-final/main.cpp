@@ -30,7 +30,7 @@ int main()
     {
         do
         {
-            cout << "\nChoices:\n [1] Print Polynomial \n [2] Print Factorial \n [3] Print Polynomial data \n [4] Expand Multinomial \n [6] Exit\n" << endl << "Your Choice: ";
+            cout << "\nChoices:\n [1] Print Polynomial \n [2] Print Factorial \n [3] Print Polynomial data \n [4] Expand Multi \n [6] Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
@@ -77,8 +77,8 @@ int main()
                     cin >> comp;
                 } while (comp < 0);
 
-                Multinomial multi = Multinomial(deg, comp);
-                multi.calculateExps();
+                Multi multi = Multi(deg, comp);
+                multi.getPolyExps();
 
                 break;
             }

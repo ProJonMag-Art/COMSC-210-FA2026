@@ -21,19 +21,19 @@ struct State
     }
 };
 
-struct Multinomial
+struct Multi
 {
     int maxDegree;
     int compCount;
 
-    Multinomial(int iDeg = 0, int iCnt = 0)
+    Multi(int iDeg = 0, int iCnt = 0)
     {
         // Degree, Count
         this->maxDegree = iDeg;
         this->compCount = iCnt;
     }
 
-    void calculateExps()
+    vector<vector<int>> getPolyExps()
     {
         stack<State> stack;
         vector<State> initial;
