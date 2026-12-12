@@ -75,8 +75,7 @@ struct Poly
         int vecSum = 0, compSum = 0;
         for(int i = 0; i < vec.size(); i++)
         {
-            vecSum = vecSum + vec[i];
-            cout << vec[i] << " Sum: " << vecSum << endl;
+            vecSum += vec[i];
         }
 
         for(auto it = this->comps.begin(); it != this->comps.end(); ++it)

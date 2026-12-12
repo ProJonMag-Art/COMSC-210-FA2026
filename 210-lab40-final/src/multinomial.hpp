@@ -91,16 +91,24 @@ struct Multi
         }
     }
 
-    Poly convertToPoly()
+    Poly convertToPoly(FactorialHash &hash)
     {
         vector<vector<int>> polyExps = getPolyExps();
+        Poly temp = Poly();
 
         for(int i = 0; i < polyExps.size(); i++)
         {
+            // Coefficient is found by getting (maxDegree factorial)/(Each exponent in the vector's factorial)
+            // Since 0! is always one, there should be no undefined behaviors or infinities
+            long long coeff = hash.factorial(this->maxDegree);
             for(int j = 0; j < polyExps[i].size(); j++)
             {
-                
+                // Calculate coefficients using repeated division
+                coeff = coeff/(hash.factorial(polyExps[i][j]));
             }
+            cout << coeff << " ";
+            temp.insert(polyExps[i], coeff);
         }
+        return temp;
     }
 };

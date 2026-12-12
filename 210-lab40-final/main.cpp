@@ -80,6 +80,8 @@ int main()
 
                 Multi multi = Multi(deg, comp);
                 multi.getPolyExps();
+                Poly newPoly = multi.convertToPoly(hash);
+                newPoly.print();
 
                 break;
             }
