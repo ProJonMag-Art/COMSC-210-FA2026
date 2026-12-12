@@ -68,27 +68,21 @@ struct Multinomial
             int newVar = initial.currentVar + 1;
             stack.pop();
 
-            int vecSum = 0;
-            for(int i = 0; i < initial.exps.size(); i++)
-            {
-                vecSum++;
-            }
-
-            if(newVar <= this->compCount)
+            if(newVar < this->compCount)
             {
                 //cout << "For: " << initial.exps[initial.currentVar] << endl;
-                for(int i = 0; i < this->maxDegree - initial.exps[initial.currentVar] + 1; i++)
+                for(int i = 0; i <= initial.remainingDeg; i++)
                 {
                     //cout << i << " ";
-                    int newRem = this->maxDegree - i;
+                    int newRem = initial.remainingDeg - i;
                     vector<int> temp = initial.exps;
                     temp.push_back(i);
-                    stack.push({newRem, newVar, temp});
                     
-                    if(temp.size() == this->compCount)
+                    if(temp.size() == this->compCount && initial.remainingDeg == 0)
                     {
                         cont.push_back(temp);
                     }
+                    stack.push({newRem, newVar, temp});
                 }
                 //cout << endl;
             }
