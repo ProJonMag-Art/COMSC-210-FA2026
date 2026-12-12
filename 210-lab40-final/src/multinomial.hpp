@@ -61,21 +61,22 @@ struct Multinomial
             // Generate generate vector objects that give the next value of the current vector: vec sum = maxDegree
             vector<int> temp = initial.exps;
             cout << "For: " << initial.exps[0] << endl;
-            for(int i = 0; i < initial.remainingDeg; i++)
+            for(int i = 0; i <= initial.remainingDeg; i++)
             {
-                int newRem = this->maxDegree - i;
+                int newRem = initial.remainingDeg - i;
                 // Push {0}, {1}, {2}, ... {maxDegree}
 
-                temp.push_back(newRem);
+                temp.push_back(initial.remainingDeg);
                 State newState = State(newRem, newVar, temp);
                 if(temp.size() == this->compCount)
                 {
                     cont.push_back(temp);
                 }
 
-                cout << i << " ";
+                cout << newRem << endl;
 
-                return this->visit(stack, newState, cont);
+                // Move this outside, and then save all temps from this loop into its own vector and loop through those
+                
             }
         }
         
