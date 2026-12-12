@@ -51,14 +51,7 @@ struct Multi
         }
 
         this->visit(stack, cont);
-        for(int i = 0; i < cont.size(); i++)
-        {
-            for(int j = 0; j < cont[i].size(); j++)
-            {
-                cout << cont[i][j] << " ";
-            }
-            cout << endl;
-        }
+
         return cont;
     }
 

@@ -14,7 +14,7 @@
 using namespace std;
 
 void readPoly(string filename, vector<Poly> &cont);
-void writePoly();
+void writePoly(string filename, vector<Poly> cont);
 
 void readMulti();
 void writeMulti();
@@ -124,26 +124,44 @@ void readPoly(string filename, vector<Poly> &cont)
     Poly tempPoly = Poly();
 
     // Get line count of polyFile
-    int lineCnt = 0;
-    readFile >> lineCnt;
+    int objSize, objCount = 0;
+    readFile >> objCount >> objSize;
 
     int vecSize = 0, tempExp = 0;
     long long tempCoeff = 0;
-    for(int i = 0; i < lineCnt; i++) // Loop for line count of polyObj
+    for(int j = 0; j < objCount; j++) // Loop for number of Poly objects saved in file
     {
-        vector<int> tempVec;
-        // Read Coefficient value and vec size
-        readFile >> tempCoeff >> vecSize;
-        for(int j = 0; j < vecSize; j++) // Loop for vec size
+        for(int i = 0; i < objSize; i++) // Loop for size of Poly object
         {
-            // Append individual values to a vector
-            readFile >> tempExp;
-            tempVec.push_back(tempExp);
+            vector<int> tempVec;
+
+            // Read Coefficient value and vec size
+            readFile >> tempCoeff >> vecSize;
+            for(int j = 0; j < vecSize; j++) // Loop for vec size
+            {
+                // Append individual values to a vector
+                readFile >> tempExp;
+                tempVec.push_back(tempExp);
+            }
+            tempPoly.insert(tempVec, tempCoeff);
         }
-        tempPoly.insert(tempVec, tempCoeff);
+
+        cont.push_back(tempPoly);
     }
 
-    cont.push_back(tempPoly);
-
     readFile.close();
+}
+
+void writePoly(string filename, vector<Poly> cont)
+{
+    ofstream writeFile(filename);
+
+    int objCount = cont.size();
+
+    writeFile << objCount << endl;
+    for(int i = 0; i < objCount; i++)
+    {
+        int objSize = cont[i].compCount;
+
+    }
 }
