@@ -61,7 +61,7 @@ struct Multinomial
             stack.pop();
 
             cout << "For: " << initial.exps[initial.currentVar] << endl;
-            for(int i = initial.exps[initial.currentVar]; i < this->maxDegree - initial.exps[initial.currentVar]; i++)
+            for(int i = initial.exps[initial.currentVar]; i < this->maxDegree - initial.exps[initial.currentVar] + 1; i++)
             {
                 cout << i << " ";
             }
