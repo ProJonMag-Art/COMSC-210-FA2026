@@ -68,23 +68,22 @@ struct Multinomial
             int newVar = initial.currentVar + 1;
             stack.pop();
 
-            if(newVar < this->compCount)
+            if(newVar < this->compCount - 1) // If we haven't searched through all the exponent combinations and we aren't on the last exponent, search different combinations
             {
-                //cout << "For: " << initial.exps[initial.currentVar] << endl;
+                // Search all possible next outcomes
                 for(int i = 0; i <= initial.remainingDeg; i++)
                 {
-                    //cout << i << " ";
-                    int newRem = initial.remainingDeg - i;
+                    int newRem = initial.remainingDeg - i; // New remainder is our previous remaining deg - the next number we choes
                     vector<int> temp = initial.exps;
                     temp.push_back(i);
                     
-                    if(temp.size() == this->compCount && initial.remainingDeg == 0)
-                    {
-                        cont.push_back(temp);
-                    }
-                    stack.push({newRem, newVar, temp});
+                    stack.push({newRem, newVar, temp}); // Add that new iteration to the stack
                 }
-                //cout << endl;
+            } else // If we are on the final combination, just push the remaining degree into the end
+            {
+                vector<int> temp = initial.exps;
+                temp.push_back(initial.remainingDeg);
+                cont.push_back(temp);
             }
         }
     }
