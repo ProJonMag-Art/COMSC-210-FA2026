@@ -57,6 +57,7 @@ struct Multi
             }
             cout << endl;
         }
+        return cont;
     }
 
     void visit(stack<State> &stack, vector<vector<int>> &cont)
