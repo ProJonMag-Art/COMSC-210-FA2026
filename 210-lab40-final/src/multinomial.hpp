@@ -4,6 +4,8 @@
 #include <stack>
 #include <vector>
 #include <iostream>
+#include "polynomial.hpp"
+#include "factorial.hpp"
 
 using namespace std;
 
@@ -85,6 +87,19 @@ struct Multi
                 vector<int> temp = initial.exps;
                 temp.push_back(initial.remainingDeg);
                 cont.push_back(temp);
+            }
+        }
+    }
+
+    Poly convertToPoly()
+    {
+        vector<vector<int>> polyExps = getPolyExps();
+
+        for(int i = 0; i < polyExps.size(); i++)
+        {
+            for(int j = 0; j < polyExps[i].size(); j++)
+            {
+                
             }
         }
     }

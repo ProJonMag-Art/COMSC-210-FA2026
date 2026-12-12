@@ -20,9 +20,10 @@ int main()
     int filePos = 0;
     Poly polynomial = Poly();
     FactorialHash hash = FactorialHash();
-    string file = "data.txt";
+    string polyFile = "data/poly.txt";
+    string multiFile = "data/multi.txt";
 
-    readData(file, polynomial);
+    readData(polyFile, polynomial);
 
     // Menu stuff
     int choice = 0;
@@ -30,7 +31,7 @@ int main()
     {
         do
         {
-            cout << "\nChoices:\n [1] Print Polynomial \n [2] Print Factorial \n [3] Print Polynomial data \n [4] Expand Multi \n [6] Exit\n" << endl << "Your Choice: ";
+            cout << "\nChoices:\n [1] Print a Polynomial from Record \n [2] Calculate Factorial \n [3] Print Polynomial data \n [4] Convert a Multinomial to Polynomial \n [6] Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
@@ -108,13 +109,13 @@ void readData(string filename, Poly &cont)
     // Open readFile
     ifstream readFile(filename);
 
-    // Get line count of file
+    // Get line count of polyFile
     int lineCnt = 0;
     readFile >> lineCnt;
 
     int vecSize = 0, tempExp = 0;
     long long tempCoeff = 0;
-    for(int i = 0; i < lineCnt; i++) // Loop for line count of file
+    for(int i = 0; i < lineCnt; i++) // Loop for line count of polyFile
     {
         vector<int> tempVec;
         // Read Coefficient value and vec size
