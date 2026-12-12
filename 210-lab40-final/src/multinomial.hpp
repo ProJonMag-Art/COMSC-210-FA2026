@@ -49,6 +49,14 @@ struct Multinomial
         }
 
         this->visit(stack, cont);
+        for(int i = 0; i < cont.size(); i++)
+        {
+            for(int j = 0; j < cont[i].size(); j++)
+            {
+                cout << cont[i][j] << " ";
+            }
+            cout << endl;
+        }
     }
 
     void visit(stack<State> &stack, vector<vector<int>> &cont)
@@ -60,12 +68,30 @@ struct Multinomial
             int newVar = initial.currentVar + 1;
             stack.pop();
 
-            cout << "For: " << initial.exps[initial.currentVar] << endl;
-            for(int i = initial.exps[initial.currentVar]; i < this->maxDegree - initial.exps[initial.currentVar] + 1; i++)
+            int vecSum = 0;
+            for(int i = 0; i < initial.exps.size(); i++)
             {
-                cout << i << " ";
+                vecSum++;
             }
-            cout << endl;
+
+            if(newVar <= this->compCount)
+            {
+                //cout << "For: " << initial.exps[initial.currentVar] << endl;
+                for(int i = 0; i < this->maxDegree - initial.exps[initial.currentVar] + 1; i++)
+                {
+                    //cout << i << " ";
+                    int newRem = this->maxDegree - i;
+                    vector<int> temp = initial.exps;
+                    temp.push_back(i);
+                    stack.push({newRem, newVar, temp});
+                    
+                    if(temp.size() == this->compCount)
+                    {
+                        cont.push_back(temp);
+                    }
+                }
+                //cout << endl;
+            }
         }
     }
 };
