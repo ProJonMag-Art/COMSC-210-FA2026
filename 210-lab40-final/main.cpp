@@ -76,9 +76,10 @@ int main()
                 {
                     cout << "There are: " << polyRec.size() << " records saved on file." << endl;
                     cout << "Which would you like to print?: ";
-                } while (choice < 0 || choice > polyRec.size());
+                    cin >> choice;
+                } while (choice <= 0 || choice > polyRec.size());
 
-                polyRec[choice].print();
+                polyRec[choice - 1].print();
 
                 break;
             }
@@ -90,9 +91,10 @@ int main()
                 {
                     cout << "There are: " << polyRec.size() << " records saved on file." << endl;
                     cout << "Which would you like to print?: ";
-                } while (choice < 0 || choice > polyRec.size());
-                
-                cout << "\nMax degree of polynomial: " << polyRec[choice].maxDegree << ", Number of components in polynomial: " << polyRec[choice].compCount;
+                    cin >> choice;
+                } while (choice <= 0 || choice > polyRec.size());
+
+                cout << "\nMax degree of polynomial: " << polyRec[choice - 1].maxDegree << ", Number of components in polynomial: " << polyRec[choice - 1].compCount;
                 break;
             }
 
@@ -163,23 +165,25 @@ void writePoly(string filename, vector<Poly> cont)
 {
     ofstream writeFile(filename);
 
-    int objCount = cont.size();
+    // Number of Poly objects
+    writeFile << cont.size() << '\n';
 
-    writeFile << objCount << endl;
-    for(int i = 0; i < objCount; i++)
+    for (const Poly &poly : cont)
     {
-        // Save size and component counts aka monomial count of the polynomial
-        int objSize = cont[i].compCount;
-        writeFile << objSize << endl;
-        writeFile << cont[i].compCount << endl;
+        // Number of entries in this Poly's map
+        writeFile << poly.comps.size() << '\n';
 
-        for(auto it = cont[i].comps.begin(); it != cont[i].comps.begin(); ++it)
+        // One line per entry: coefficient, vector size, exponents
+        for (const auto &[exps, coeff] : poly.comps)
         {
-            writeFile << " " << it->second;
-            for(int j = 0; j < it->first.size(); j++)
+            writeFile << coeff << ' ' << exps.size();
+
+            for (int exp : exps)
             {
-                writeFile << " " << it->first[j];
+                writeFile << ' ' << exp;
             }
+
+            writeFile << '\n';
         }
     }
 }
