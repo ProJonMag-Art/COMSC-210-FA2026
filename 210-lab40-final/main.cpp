@@ -13,17 +13,23 @@
 
 using namespace std;
 
-void readData(string filename, Poly &cont);
+void readPoly(string filename, vector<Poly> &cont);
+void writePoly();
+
+void readMulti();
+void writeMulti();
 
 int main()
 {
     int filePos = 0;
-    Poly polynomial = Poly();
+    vector<Poly> polyRec;
+    vector<Multi> multiRec;
+    
     FactorialHash hash = FactorialHash();
     string polyFile = "data/poly.txt";
     string multiFile = "data/multi.txt";
 
-    readData(polyFile, polynomial);
+    readPoly(polyFile, polyRec);
 
     // Menu stuff
     int choice = 0;
@@ -31,7 +37,12 @@ int main()
     {
         do
         {
-            cout << "\nChoices:\n [1] Print a Polynomial from Record \n [2] Calculate Factorial \n [3] Print Polynomial data \n [4] Convert a Multinomial to Polynomial \n [6] Exit\n" << endl << "Your Choice: ";
+            cout << "\nChoices:\n [1] Add a Multinomial/Polynomial to Local Record" << endl;
+            cout << "[2] Print a Polynomial/Multinomial Record from File" << endl;
+            cout << "[3] Print a File Record's Secondary Member Data" << endl;
+            cout << "[4] Compute Factorial and Save it to Hash" << endl;
+            cout << "[5] Save Local Records to File " << endl;
+            cout << "[6] Exit\n" << endl << "Your Choice: ";
             cin >> choice;
         } while (choice < 1 || choice > 6);
         
@@ -39,31 +50,6 @@ int main()
         {
 
         case 1:
-            {
-                polynomial.print();
-                break;
-            }
-
-        case 2:
-            {
-                int temp = 0;
-                do
-                {
-                    cout << "What factorial would you like to calculate?: ";
-                    cin >> temp;
-                } while (temp < 0);
-
-                cout << hash.factorial(temp);
-                break;
-            }
-
-        case 3:
-            {
-                cout << "\nMax degree of polynomial: " << polynomial.maxDegree << ", Number of components in polynomial: " << polynomial.compCount;
-                break;
-            }
-
-        case 4:
             {
                 int deg = 0, comp = 0;
                 do
@@ -82,13 +68,37 @@ int main()
                 multi.getPolyExps();
                 Poly newPoly = multi.convertToPoly(hash);
                 newPoly.print();
+                break;
+            }
 
+        case 2:
+            {
+                
+                break;
+            }
+
+        case 3:
+            {
+                //cout << "\nMax degree of polynomial: " << polynomial.maxDegree << ", Number of components in polynomial: " << polynomial.compCount;
+                break;
+            }
+
+        case 4:
+            {
+                int temp = 0;
+                do
+                {
+                    cout << "What factorial would you like to calculate?: ";
+                    cin >> temp;
+                } while (temp < 0);
+
+                cout << hash.factorial(temp);
                 break;
             }
 
         case 5:
             {
-                
+                cout << "Saving to files";
                 break;
             }
 
@@ -106,10 +116,12 @@ int main()
     return 0;
 }
 
-void readData(string filename, Poly &cont)
+void readPoly(string filename, vector<Poly> &cont)
 {
     // Open readFile
     ifstream readFile(filename);
+
+    Poly tempPoly = Poly();
 
     // Get line count of polyFile
     int lineCnt = 0;
@@ -117,7 +129,7 @@ void readData(string filename, Poly &cont)
 
     int vecSize = 0, tempExp = 0;
     long long tempCoeff = 0;
-    for(int i = 0; i < lineCnt; i++) // Loop for line count of polyFile
+    for(int i = 0; i < lineCnt; i++) // Loop for line count of polyObj
     {
         vector<int> tempVec;
         // Read Coefficient value and vec size
@@ -128,8 +140,10 @@ void readData(string filename, Poly &cont)
             readFile >> tempExp;
             tempVec.push_back(tempExp);
         }
-        cont.insert(tempVec, tempCoeff);
+        tempPoly.insert(tempVec, tempCoeff);
     }
+
+    cont.push_back(tempPoly);
 
     readFile.close();
 }
