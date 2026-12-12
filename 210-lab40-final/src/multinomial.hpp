@@ -37,6 +37,7 @@ struct Multinomial
     {
         stack<State> stack;
         vector<State> initial;
+        vector<vector<int>> cont;
         for(int i = 0; i < this->maxDegree + 1; i++)
         {
             // Push {0}, {1}, {2}, ... {maxDegree}
@@ -44,12 +45,11 @@ struct Multinomial
             temp.push_back(maxDegree - i);
             initial.push_back(State(i, 0, temp));
 
-            this->visit(stack, initial[i]);
+            this->visit(stack, initial[i], cont);
         }
-        
     }
 
-    vector<int> visit(stack<State> &stack, State initial)
+    vector<int> visit(stack<State> &stack, State initial, vector<vector<int>> &cont)
     {
         // Push State object
         stack.push(initial);
@@ -60,6 +60,7 @@ struct Multinomial
         {
             // Generate generate vector objects that give the next value of the current vector: vec sum = maxDegree
             vector<int> temp = initial.exps;
+            cout << "For: " << initial.exps[0] << endl;
             for(int i = 0; i < initial.remainingDeg; i++)
             {
                 int newRem = this->maxDegree - i;
@@ -67,8 +68,14 @@ struct Multinomial
 
                 temp.push_back(newRem);
                 State newState = State(newRem, newVar, temp);
+                if(temp.size() == this->compCount)
+                {
+                    cont.push_back(temp);
+                }
 
-                return this->visit(stack, newState);
+                cout << i << " ";
+
+                return this->visit(stack, newState, cont);
             }
         }
         
